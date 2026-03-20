@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trigonometry Revision</title>
+    <style>
+        body { background: linear-gradient(180deg, #e0f7fa 0%, #01579b 100%); font-family: Arial, sans-serif; font-weight: 600; margin: 0; }
+        .container { max-width: 800px; margin: 40px auto; background: rgba(255,255,255,0.95); border-radius: 16px; padding: 32px; }
+        h1, h2 { color: #01579b; font-weight: 700; }
+        .quiz-section { margin-top: 32px; }
+        .question { margin-bottom: 24px; }
+        .answer { color: #0277bd; font-weight: 700; margin-top: 8px; }
+        .show-btn, .next-btn { background: #01579b; color: #fff; border: none; border-radius: 8px; padding: 8px 16px; font-weight: 700; cursor: pointer; margin-top: 8px; }
+        .show-btn:hover, .next-btn:hover { background: #013a63; }
+    </style>
+    <script>
+        function showAnswer(id) {
+            document.getElementById(id).style.display = 'block';
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Trigonometry Revision</h1>
+        <h2>Concepts & Explanations</h2>
+        <ul>
+            <li>Sine, cosine, tangent basics</li>
+            <li>Right triangle ratios</li>
+            <li>Pythagorean identity</li>
+            <li>Unit circle</li>
+            <li>Solving triangles</li>
+            <li>Trigonometric equations</li>
+            <li>Angles in degrees and radians</li>
+            <li>Graphs of trig functions</li>
+            <li>Inverse trig functions</li>
+            <li>Applications in real life</li>
+        </ul>
+        <div class="quiz-section">
+            <h2>Trigonometry Quiz</h2>
+            <div id="quiz-container"></div>
+        </div>
+    </div>
+    <script>
+    const questions = [
+        {q: "What is sin(30°)?", a: "0.5"},
+        {q: "What is cos(60°)?", a: "0.5"},
+        {q: "What is tan(45°)?", a: "1"},
+        {q: "What is the hypotenuse of a right triangle with legs 6 and 8?", a: "10"},
+        {q: "What is the value of sin(90°)?", a: "1"},
+        {q: "What is the value of cos(0°)?", a: "1"},
+        {q: "What is the value of tan(0°)?", a: "0"},
+        {q: "What is the value of sin(45°)?", a: "√2/2 ≈ 0.707"},
+        {q: "What is the value of cos(30°)?", a: "√3/2 ≈ 0.866"},
+        {q: "What is the value of tan(60°)?", a: "√3 ≈ 1.732"},
+        {q: "What is the value of sin(0°)?", a: "0"},
+        {q: "What is the value of cos(90°)?", a: "0"},
+        {q: "What is the value of tan(90°)?", a: "undefined"},
+        {q: "What is the value of sin(180°)?", a: "0"},
+        {q: "What is the value of cos(180°)?", a: "-1"},
+        {q: "What is the value of tan(180°)?", a: "0"},
+        {q: "What is the value of sin(270°)?", a: "-1"},
+        {q: "What is the value of cos(270°)?", a: "0"},
+        {q: "What is the value of tan(270°)?", a: "undefined"},
+        {q: "What is the value of sin(360°)?", a: "0"}
+    ];
+    let quizOrder = [];
+    let current = 0;
+    function shuffle(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+    }
+    function showQuiz() {
+        const container = document.getElementById('quiz-container');
+        container.innerHTML = '';
+        if (current < quizOrder.length) {
+            const idx = quizOrder[current];
+            const q = questions[idx].q;
+            const a = questions[idx].a;
+            const qDiv = document.createElement('div');
+            qDiv.className = 'question';
+            qDiv.innerHTML = `<span>${current+1}. ${q}</span><br>`;
+            const showBtn = document.createElement('button');
+            showBtn.className = 'show-btn';
+            showBtn.textContent = 'Show Answer';
+            const answerDiv = document.createElement('div');
+            answerDiv.className = 'answer';
+            answerDiv.style.display = 'none';
+            answerDiv.textContent = a;
+            showBtn.onclick = () => {
+                answerDiv.style.display = 'block';
+                showBtn.style.display = 'none';
+                nextBtn.style.display = 'inline-block';
+            };
+            const nextBtn = document.createElement('button');
+            nextBtn.className = 'next-btn';
+            nextBtn.textContent = 'Next Question';
+            nextBtn.style.display = 'none';
+            nextBtn.onclick = () => {
+                current++;
+                showQuiz();
+            };
+            qDiv.appendChild(showBtn);
+            qDiv.appendChild(answerDiv);
+            qDiv.appendChild(nextBtn);
+            container.appendChild(qDiv);
+        } else {
+            container.innerHTML = '<h3>Quiz Complete!</h3><button class="next-btn" onclick="restartQuiz()">Restart Quiz</button>';
+        }
+    }
+    function restartQuiz() {
+        quizOrder = Array.from({length: questions.length}, (_, i) => i);
+        shuffle(quizOrder);
+        current = 0;
+        showQuiz();
+    }
+    restartQuiz();
+    </script>
+</body>
+</html>

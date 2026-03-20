@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algebra Revision</title>
+    <style>
+        body { background: linear-gradient(180deg, #e0f7fa 0%, #01579b 100%); font-family: Arial, sans-serif; font-weight: 600; margin: 0; }
+        .container { max-width: 800px; margin: 40px auto; background: rgba(255,255,255,0.95); border-radius: 16px; padding: 32px; }
+        h1, h2 { color: #01579b; font-weight: 700; }
+        .quiz-section { margin-top: 32px; }
+        .question { margin-bottom: 24px; }
+        .answer { color: #0277bd; font-weight: 700; margin-top: 8px; }
+        .show-btn, .next-btn { background: #01579b; color: #fff; border: none; border-radius: 8px; padding: 8px 16px; font-weight: 700; cursor: pointer; margin-top: 8px; }
+        .show-btn:hover, .next-btn:hover { background: #013a63; }
+    </style>
+    <script>
+        function showAnswer(id) {
+            document.getElementById(id).style.display = 'block';
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Algebra Revision</h1>
+        <h2>Concepts & Explanations</h2>
+        <ul>
+            <li>Solving linear equations: ax + b = c</li>
+            <li>Factoring quadratics: x² + bx + c</li>
+            <li>Quadratic formula: x = [-b ± √(b²-4ac)]/(2a)</li>
+            <li>Systems of equations: solving by substitution/elimination</li>
+            <li>Exponents and powers</li>
+            <li>Polynomials: addition, subtraction, multiplication</li>
+            <li>Algebraic fractions</li>
+            <li>Word problems</li>
+            <li>Absolute value equations</li>
+            <li>Inequalities</li>
+        </ul>
+        <div class="quiz-section">
+            <h2>Algebra Quiz</h2>
+            <div id="quiz-container"></div>
+        </div>
+    </div>
+    <script>
+    const questions = [
+        {q: "Solve for x: 2x + 5 = 13", a: "x = 4"},
+        {q: "Factor: x² - 5x + 6", a: "(x - 2)(x - 3)"},
+        {q: "Solve: x² = 49", a: "x = 7 or x = -7"},
+        {q: "What is the value of 3²?", a: "9"},
+        {q: "Solve for y: 4y - 8 = 0", a: "y = 2"},
+        {q: "Simplify: 2x + 3x", a: "5x"},
+        {q: "Solve: |x| = 9", a: "x = 9 or x = -9"},
+        {q: "Solve: x - 7 < 2", a: "x < 9"},
+        {q: "What is the solution to 5x = 0?", a: "x = 0"},
+        {q: "Solve: 3x + 2 = 11", a: "x = 3"},
+        {q: "Factor: x² - 9", a: "(x - 3)(x + 3)"},
+        {q: "Solve: 2x - 4 = 10", a: "x = 7"},
+        {q: "What is the value of x if x² + 2x - 8 = 0?", a: "x = 2 or x = -4"},
+        {q: "Simplify: (x + 2)(x - 2)", a: "x² - 4"},
+        {q: "Solve: x/2 = 6", a: "x = 12"},
+        {q: "What is the solution to x² - 16 = 0?", a: "x = 4 or x = -4"},
+        {q: "Solve: 7x + 3 = 24", a: "x = 3"},
+        {q: "Factor: x² + 6x + 9", a: "(x + 3)(x + 3)"},
+        {q: "Solve: x² - 2x = 0", a: "x = 0 or x = 2"},
+        {q: "What is the value of x if 2x + 3 = 7?", a: "x = 2"}
+    ];
+    let quizOrder = [];
+    let current = 0;
+    function shuffle(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+    }
+    function showQuiz() {
+        const container = document.getElementById('quiz-container');
+        container.innerHTML = '';
+        if (current < quizOrder.length) {
+            const idx = quizOrder[current];
+            const q = questions[idx].q;
+            const a = questions[idx].a;
+            const qDiv = document.createElement('div');
+            qDiv.className = 'question';
+            qDiv.innerHTML = `<span>${current+1}. ${q}</span><br>`;
+            const showBtn = document.createElement('button');
+            showBtn.className = 'show-btn';
+            showBtn.textContent = 'Show Answer';
+            const answerDiv = document.createElement('div');
+            answerDiv.className = 'answer';
+            answerDiv.style.display = 'none';
+            answerDiv.textContent = a;
+            showBtn.onclick = () => {
+                answerDiv.style.display = 'block';
+                showBtn.style.display = 'none';
+                nextBtn.style.display = 'inline-block';
+            };
+            const nextBtn = document.createElement('button');
+            nextBtn.className = 'next-btn';
+            nextBtn.textContent = 'Next Question';
+            nextBtn.style.display = 'none';
+            nextBtn.onclick = () => {
+                current++;
+                showQuiz();
+            };
+            qDiv.appendChild(showBtn);
+            qDiv.appendChild(answerDiv);
+            qDiv.appendChild(nextBtn);
+            container.appendChild(qDiv);
+        } else {
+            container.innerHTML = '<h3>Quiz Complete!</h3><button class="next-btn" onclick="restartQuiz()">Restart Quiz</button>';
+        }
+    }
+    function restartQuiz() {
+        quizOrder = Array.from({length: questions.length}, (_, i) => i);
+        shuffle(quizOrder);
+        current = 0;
+        showQuiz();
+    }
+    restartQuiz();
+    </script>
+</body>
+</html>

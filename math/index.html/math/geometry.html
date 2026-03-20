@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geometry Revision</title>
+    <style>
+        body { background: linear-gradient(180deg, #e0f7fa 0%, #01579b 100%); font-family: Arial, sans-serif; font-weight: 600; margin: 0; }
+        .container { max-width: 800px; margin: 40px auto; background: rgba(255,255,255,0.95); border-radius: 16px; padding: 32px; }
+        h1, h2 { color: #01579b; font-weight: 700; }
+        .quiz-section { margin-top: 32px; }
+        .question { margin-bottom: 24px; }
+        .answer { color: #0277bd; font-weight: 700; margin-top: 8px; }
+        .show-btn, .next-btn { background: #01579b; color: #fff; border: none; border-radius: 8px; padding: 8px 16px; font-weight: 700; cursor: pointer; margin-top: 8px; }
+        .show-btn:hover, .next-btn:hover { background: #013a63; }
+    </style>
+    <script>
+        function showAnswer(id) {
+            document.getElementById(id).style.display = 'block';
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Geometry Revision</h1>
+        <h2>Concepts & Explanations</h2>
+        <ul>
+            <li>Area and perimeter of shapes</li>
+            <li>Volume of solids</li>
+            <li>Pythagorean theorem</li>
+            <li>Angles and triangles</li>
+            <li>Circle properties</li>
+            <li>Coordinate geometry</li>
+            <li>Congruence and similarity</li>
+            <li>Polygons</li>
+            <li>Transformations</li>
+            <li>3D shapes</li>
+        </ul>
+        <div class="quiz-section">
+            <h2>Geometry Quiz</h2>
+            <div id="quiz-container"></div>
+        </div>
+    </div>
+    <script>
+    const questions = [
+        {q: "Find the area of a triangle with base 6cm and height 4cm.", a: "12 cm²"},
+        {q: "What is the perimeter of a rectangle with sides 5cm and 8cm?", a: "26 cm"},
+        {q: "What is the volume of a cube with side 3cm?", a: "27 cm³"},
+        {q: "State the Pythagorean theorem.", a: "a² + b² = c²"},
+        {q: "What is the sum of angles in a triangle?", a: "180°"},
+        {q: "Find the circumference of a circle with radius 7cm (π ≈ 3.14).", a: "43.96 cm"},
+        {q: "What is the area of a square with side 5cm?", a: "25 cm²"},
+        {q: "What is the length of the hypotenuse in a right triangle with legs 3cm and 4cm?", a: "5 cm"},
+        {q: "What is the area of a circle with radius 5cm (π ≈ 3.14)?", a: "78.5 cm²"},
+        {q: "What is the volume of a cylinder with radius 2cm and height 10cm (π ≈ 3.14)?", a: "125.6 cm³"},
+        {q: "What is the area of a parallelogram with base 8cm and height 3cm?", a: "24 cm²"},
+        {q: "What is the perimeter of a triangle with sides 3cm, 4cm, and 5cm?", a: "12 cm"},
+        {q: "What is the area of a trapezoid with bases 6cm, 10cm and height 4cm?", a: "32 cm²"},
+        {q: "What is the sum of interior angles in a quadrilateral?", a: "360°"},
+        {q: "What is the area of a rectangle with sides 7cm and 9cm?", a: "63 cm²"},
+        {q: "What is the volume of a sphere with radius 2cm (π ≈ 3.14)?", a: "33.49 cm³"},
+        {q: "What is the area of a triangle with sides 3cm, 4cm, 5cm (Heron's formula)?", a: "6 cm²"},
+        {q: "What is the area of a rhombus with diagonals 6cm and 8cm?", a: "24 cm²"},
+        {q: "What is the area of a circle with diameter 10cm (π ≈ 3.14)?", a: "78.5 cm²"},
+        {q: "What is the volume of a cone with radius 3cm and height 5cm (π ≈ 3.14)?", a: "47.1 cm³"}
+    ];
+    let quizOrder = [];
+    let current = 0;
+    function shuffle(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+    }
+    function showQuiz() {
+        const container = document.getElementById('quiz-container');
+        container.innerHTML = '';
+        if (current < quizOrder.length) {
+            const idx = quizOrder[current];
+            const q = questions[idx].q;
+            const a = questions[idx].a;
+            const qDiv = document.createElement('div');
+            qDiv.className = 'question';
+            qDiv.innerHTML = `<span>${current+1}. ${q}</span><br>`;
+            const showBtn = document.createElement('button');
+            showBtn.className = 'show-btn';
+            showBtn.textContent = 'Show Answer';
+            const answerDiv = document.createElement('div');
+            answerDiv.className = 'answer';
+            answerDiv.style.display = 'none';
+            answerDiv.textContent = a;
+            showBtn.onclick = () => {
+                answerDiv.style.display = 'block';
+                showBtn.style.display = 'none';
+                nextBtn.style.display = 'inline-block';
+            };
+            const nextBtn = document.createElement('button');
+            nextBtn.className = 'next-btn';
+            nextBtn.textContent = 'Next Question';
+            nextBtn.style.display = 'none';
+            nextBtn.onclick = () => {
+                current++;
+                showQuiz();
+            };
+            qDiv.appendChild(showBtn);
+            qDiv.appendChild(answerDiv);
+            qDiv.appendChild(nextBtn);
+            container.appendChild(qDiv);
+        } else {
+            container.innerHTML = '<h3>Quiz Complete!</h3><button class="next-btn" onclick="restartQuiz()">Restart Quiz</button>';
+        }
+    }
+    function restartQuiz() {
+        quizOrder = Array.from({length: questions.length}, (_, i) => i);
+        shuffle(quizOrder);
+        current = 0;
+        showQuiz();
+    }
+    restartQuiz();
+    </script>
+</body>
+</html>
